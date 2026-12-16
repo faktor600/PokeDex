@@ -45,20 +45,6 @@ class PokemonTypeColors(
     val unknown: TypeColor,
 )
 
-// stellar/shadow: дизайн ещё не готов (отдельная задача). base — из legacy,
-// on/container — временные нейтральные заглушки до появления токенов type/stellar/* и type/shadow/*.
-private val StellarPlaceholder = TypeColor(
-    base = Color(0xFF40B5A5),
-    on = Color(0xFF1D1D1D),
-    container = Color(0xFFECECEC),
-)
-
-private val ShadowPlaceholder = TypeColor(
-    base = Color(0xFF472E63),
-    on = Color(0xFFFFFFFF),
-    container = Color(0xFFECECEC),
-)
-
 val LightTypeColors = PokemonTypeColors(
     normal = TypeColor(Color(0xFFAAA67F), Color(0xFF1D1D1D), Color(0xFFF1F1EB)),
     fighting = TypeColor(Color(0xFFC12239), Color(0xFFFFFFFF), Color(0xFFF5DCDF)),
@@ -78,8 +64,8 @@ val LightTypeColors = PokemonTypeColors(
     dragon = TypeColor(Color(0xFF7037FF), Color(0xFFFFFFFF), Color(0xFFE8DFFF)),
     dark = TypeColor(Color(0xFF75574C), Color(0xFFFFFFFF), Color(0xFFE9E4E2)),
     fairy = TypeColor(Color(0xFFE69EAC), Color(0xFF1D1D1D), Color(0xFFFBEFF2)),
-    stellar = StellarPlaceholder,
-    shadow = ShadowPlaceholder,
+    stellar = TypeColor(Color(0xFF40B5A5), Color(0xFF1D1D1D), Color(0xFFE6F4F2)),
+    shadow = TypeColor(Color(0xFF472E63), Color(0xFFFFFFFF), Color(0xFFEDE8F3)),
     unknown = TypeColor(Color(0xFF8A8A8A), Color(0xFF1D1D1D), Color(0xFFECECEC)),
 )
 
@@ -102,8 +88,8 @@ val DarkTypeColors = PokemonTypeColors(
     dragon = TypeColor(Color(0xFF7037FF), Color(0xFFFFFFFF), Color(0xFF291C4E)),
     dark = TypeColor(Color(0xFF75574C), Color(0xFFFFFFFF), Color(0xFF2A2323)),
     fairy = TypeColor(Color(0xFFE69EAC), Color(0xFF1D1D1D), Color(0xFF45343A)),
-    stellar = StellarPlaceholder.copy(container = Color(0xFF2F3032)),
-    shadow = ShadowPlaceholder.copy(container = Color(0xFF2F3032)),
+    stellar = TypeColor(Color(0xFF40B5A5), Color(0xFF1D1D1D), Color(0xFF254641)),
+    shadow = TypeColor(Color(0xFF472E63), Color(0xFFFFFFFF), Color(0xFF322442)),
     unknown = TypeColor(Color(0xFF8A8A8A), Color(0xFF1D1D1D), Color(0xFF2F3032)),
 )
 
