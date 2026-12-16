@@ -11,6 +11,7 @@ val LocalAppColorScheme = compositionLocalOf { colorScheme() }
 val LocalAppTypography = compositionLocalOf { appTypography() }
 
 // Тема обертка для приложения
+@Deprecated("Мигрируйте на com.pokedex.compose_core.ds.PokedexTheme.")
 @Composable
 fun AppTheme(
     colorScheme: AppColorScheme = AppColorScheme(),
@@ -28,6 +29,7 @@ fun AppTheme(
 }
 
 // Основная тема
+@Deprecated("Мигрируйте на com.pokedex.compose_core.ds.PokedexTheme.")
 object AppTheme {
     @get:Composable
     val colorScheme: AppColorScheme

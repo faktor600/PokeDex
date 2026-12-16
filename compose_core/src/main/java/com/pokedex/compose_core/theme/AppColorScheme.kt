@@ -4,6 +4,7 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
 import androidx.compose.ui.graphics.Color
 
+@Deprecated("Мигрируйте на com.pokedex.compose_core.ds.PokedexColorScheme.")
 @Stable
 internal fun colorScheme(
     identity: Identity = Identity(),
@@ -15,6 +16,7 @@ internal fun colorScheme(
     grayscale = grayscale
 )
 
+@Deprecated("Мигрируйте на com.pokedex.compose_core.ds.PokedexColorScheme.")
 @Immutable
 class AppColorScheme(
     val identity: Identity = Identity(),
@@ -22,12 +24,14 @@ class AppColorScheme(
     val grayscale: Grayscale = Grayscale()
 )
 
+@Deprecated("Мигрируйте на com.pokedex.compose_core.ds.PokedexColorScheme.")
 @Immutable
 class Identity(
     val primary: Color = Color(0xFFDC0A2D),
     val secondaryContainer: Color = Color(0xFFF3D5DB)
 )
 
+@Deprecated("Мигрируйте на com.pokedex.compose_core.ds.PokemonTypeColors.")
 @Immutable
 class PokemonTypeColor(
     val bug: Color = Color(0xFFA7B723),
@@ -52,6 +56,7 @@ class PokemonTypeColor(
     val shadow: Color = Color(0xFF472E63)
 )
 
+@Deprecated("Мигрируйте на com.pokedex.compose_core.ds.PokedexColorScheme.")
 @Immutable
 class Grayscale(
     val dark: Color = Color(0xFF1D1D1D),

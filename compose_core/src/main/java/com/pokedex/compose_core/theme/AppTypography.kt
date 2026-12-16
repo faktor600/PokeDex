@@ -13,6 +13,7 @@ internal val fontBold = Font(R.font.poppins_bold)
 internal val fontRegular = Font(R.font.poppins_regular)
 
 
+@Deprecated("Мигрируйте на com.pokedex.compose_core.ds.PokedexTypography.")
 @Stable
 internal fun appTypography(
     header: Header = Header(),
@@ -24,6 +25,7 @@ internal fun appTypography(
     button = button
 )
 
+@Deprecated("Мигрируйте на com.pokedex.compose_core.ds.PokedexTypography.")
 @Immutable
 class AppTypography(
     val header: Header = Header(),
@@ -31,6 +33,7 @@ class AppTypography(
     val button: Button = Button()
 )
 
+@Deprecated("Мигрируйте на com.pokedex.compose_core.ds.PokedexTypography.")
 @Immutable
 class Header(
     val header: TextStyle = TextStyle(
@@ -65,6 +68,7 @@ class Header(
     ),
 )
 
+@Deprecated("Мигрируйте на com.pokedex.compose_core.ds.PokedexTypography.")
 @Immutable
 class Body(
     val body1: TextStyle = TextStyle(
@@ -93,6 +97,7 @@ class Body(
     ),
 )
 
+@Deprecated("Мигрируйте на com.pokedex.compose_core.ds.PokedexTypography.")
 @Immutable
 class Button(
     val button1: TextStyle = TextStyle(
