@@ -1,13 +1,10 @@
 package com.pokedex.pokedex_welcome.composables
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -17,7 +14,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.pokedex.compose_core.theme.AppTheme
+import com.pokedex.compose_core.ds.PokedexTheme
 import com.pokedex.pokedex_welcome.R
 
 @Composable
@@ -26,35 +23,28 @@ internal fun PokedexWelcomeLoadContent(
     progress: Float
 ) {
     Column(
-        modifier = Modifier
-            .fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Spacer(
-            modifier = Modifier.height(64.dp)
-        )
+        Spacer(modifier = Modifier.height(PokedexTheme.dimens.spacing.xxl * 2))
 
         Text(
             text = stringResource(R.string.welcome_loading_title),
-            style = AppTheme.headerTypography().headline,
-            color = AppTheme.grayscaleColor().dark,
+            style = PokedexTheme.typography.headline,
+            color = PokedexTheme.colors.textDefault,
         )
 
-        Spacer(
-            modifier = Modifier.height(8.dp)
-        )
+        Spacer(modifier = Modifier.height(PokedexTheme.dimens.spacing.s))
 
         Text(
             modifier = Modifier.fillMaxWidth(),
             text = stringResource(R.string.welcome_loading_description),
-            style = AppTheme.bodyTypography().body1,
-            color = AppTheme.grayscaleColor().medium,
+            style = PokedexTheme.typography.bodyM,
+            color = PokedexTheme.colors.textSubtle,
             textAlign = TextAlign.Center
         )
 
-        Spacer(
-            modifier = Modifier.height(24.dp)
-        )
+        Spacer(modifier = Modifier.height(PokedexTheme.dimens.spacing.xl))
 
         Row(
             modifier = Modifier.fillMaxWidth()
@@ -62,20 +52,18 @@ internal fun PokedexWelcomeLoadContent(
             Text(
                 modifier = Modifier.weight(1f),
                 text = stringResource(R.string.welcome_loading_progress_bar_title),
-                style = AppTheme.bodyTypography().body1,
-                color = AppTheme.grayscaleColor().medium
+                style = PokedexTheme.typography.bodyM,
+                color = PokedexTheme.colors.textSubtle
             )
 
             Text(
                 text = percentText,
-                style = AppTheme.bodyTypography().body1,
-                color = AppTheme.identityColor().primary
+                style = PokedexTheme.typography.labelL,
+                color = PokedexTheme.colors.textDefault
             )
         }
 
-        Spacer(
-            modifier = Modifier.height(8.dp)
-        )
+        Spacer(modifier = Modifier.height(PokedexTheme.dimens.spacing.s))
 
         LinearProgressIndicator(
             modifier = Modifier
@@ -84,8 +72,8 @@ internal fun PokedexWelcomeLoadContent(
             progress = { progress },
             gapSize = 0.dp,
             drawStopIndicator = {},
-            color = AppTheme.identityColor().primary,
-            trackColor = AppTheme.identityColor().secondaryContainer
+            color = PokedexTheme.colors.bgBrand,
+            trackColor = PokedexTheme.colors.bgBrandSubtle
         )
     }
 }
@@ -93,10 +81,10 @@ internal fun PokedexWelcomeLoadContent(
 @Composable
 @Preview(showBackground = true)
 private fun PokedexWelcomeLoadContentPreview() {
-    AppTheme {
+    PokedexTheme {
         PokedexWelcomeLoadContent(
             percentText = "64%",
-            progress = 0.1f
+            progress = 0.64f
         )
     }
 }

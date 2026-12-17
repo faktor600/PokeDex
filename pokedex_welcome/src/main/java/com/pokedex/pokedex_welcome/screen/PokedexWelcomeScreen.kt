@@ -11,11 +11,10 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.pokedex.compose_core.components.AppHeader
+import com.pokedex.compose_core.components.HeaderBrand
 import com.pokedex.compose_core.di.daggerViewModel
-import com.pokedex.compose_core.theme.AppTheme
+import com.pokedex.compose_core.ds.PokedexTheme
 import com.pokedex.pokedex_welcome.composables.PokedexWelcomeLoadContent
 import com.pokedex.pokedex_welcome.composables.PokedexWelcomeLoadFailedContent
 import com.pokedex.pokedex_welcome.composables.PokedexWelcomeLoadingEndedContent
@@ -53,53 +52,57 @@ private fun PokedexWelcomeScreenContent(
     uiState: PokedexWelcomeUiState,
     handleIntent: (intent: PokedexWelcomeScreenIntent) -> Unit
 ) {
-    Scaffold(
-        topBar = {
-            AppHeader(
-                modifier = Modifier.windowInsetsPadding(
-                    WindowInsets.statusBars
+    // TODO: PokedexTheme должна применяться один раз в MainContent (MainActivity),
+    //  а не на каждом экране — убрать локальную обёртку после переноса.
+    PokedexTheme {
+        Scaffold(
+            topBar = {
+                HeaderBrand(
+                    modifier = Modifier.windowInsetsPadding(
+                        WindowInsets.statusBars
+                    )
                 )
-            )
-        },
-        containerColor = AppTheme.grayscaleColor().white
-    ) { contentPaddings ->
-        Box(
-            modifier = Modifier
-                .padding(contentPaddings)
-                .padding(
-                    horizontal = 24.dp
-                ),
-        ) {
-            when (uiState) {
-                is PokedexWelcomeUiState.Welcome -> {
-                    PokedexWelcomeStartContent(
-                        onStartLoadClick = {
-                            handleIntent(PokedexWelcomeScreenIntent.MoveToDownloadDatabaseStep)
-                        }
-                    )
-                }
+            },
+            containerColor = PokedexTheme.colors.bgScreen
+        ) { contentPaddings ->
+            Box(
+                modifier = Modifier
+                    .padding(contentPaddings)
+                    .padding(
+                        horizontal = PokedexTheme.dimens.spacing.xl
+                    ),
+            ) {
+                when (uiState) {
+                    is PokedexWelcomeUiState.Welcome -> {
+                        PokedexWelcomeStartContent(
+                            onStartLoadClick = {
+                                handleIntent(PokedexWelcomeScreenIntent.MoveToDownloadDatabaseStep)
+                            }
+                        )
+                    }
 
-                is PokedexWelcomeUiState.LoadingDatabase -> {
-                    PokedexWelcomeLoadContent(
-                        percentText = uiState.progressText,
-                        progress = uiState.progress
-                    )
-                }
+                    is PokedexWelcomeUiState.LoadingDatabase -> {
+                        PokedexWelcomeLoadContent(
+                            percentText = uiState.progressText,
+                            progress = uiState.progress
+                        )
+                    }
 
-                is PokedexWelcomeUiState.DatabaseLoadedSuccessfully -> {
-                    PokedexWelcomeLoadingEndedContent(
-                        onStarClick = {
-                            handleIntent(PokedexWelcomeScreenIntent.MoveToPokemonsList)
-                        }
-                    )
-                }
+                    is PokedexWelcomeUiState.DatabaseLoadedSuccessfully -> {
+                        PokedexWelcomeLoadingEndedContent(
+                            onStarClick = {
+                                handleIntent(PokedexWelcomeScreenIntent.MoveToPokemonsList)
+                            }
+                        )
+                    }
 
-                is PokedexWelcomeUiState.DatabaseLoadFailed -> {
-                    PokedexWelcomeLoadFailedContent(
-                        onRetryClick = {
-                            handleIntent(PokedexWelcomeScreenIntent.MoveToDownloadDatabaseStep)
-                        }
-                    )
+                    is PokedexWelcomeUiState.DatabaseLoadFailed -> {
+                        PokedexWelcomeLoadFailedContent(
+                            onRetryClick = {
+                                handleIntent(PokedexWelcomeScreenIntent.MoveToDownloadDatabaseStep)
+                            }
+                        )
+                    }
                 }
             }
         }
@@ -111,7 +114,7 @@ private fun PokedexWelcomeScreenContent(
 @Preview(showBackground = true)
 @Composable
 private fun PreviewWelcomeState() {
-    AppTheme {
+    PokedexTheme {
         PokedexWelcomeScreenContent(
             uiState = PokedexWelcomeUiState.Welcome,
             handleIntent = {}
@@ -122,7 +125,7 @@ private fun PreviewWelcomeState() {
 @Preview(showBackground = true)
 @Composable
 private fun PreviewLoadingState() {
-    AppTheme {
+    PokedexTheme {
         PokedexWelcomeScreenContent(
             uiState = PokedexWelcomeUiState.LoadingDatabase(
                 progress = 0.5f,
@@ -136,7 +139,7 @@ private fun PreviewLoadingState() {
 @Preview(showBackground = true)
 @Composable
 private fun PreviewSuccessState() {
-    AppTheme {
+    PokedexTheme {
         PokedexWelcomeScreenContent(
             uiState = PokedexWelcomeUiState.DatabaseLoadedSuccessfully,
             handleIntent = {}
@@ -147,7 +150,7 @@ private fun PreviewSuccessState() {
 @Preview(showBackground = true)
 @Composable
 private fun PreviewFailedState() {
-    AppTheme {
+    PokedexTheme {
         PokedexWelcomeScreenContent(
             uiState = PokedexWelcomeUiState.DatabaseLoadFailed,
             handleIntent = {}
