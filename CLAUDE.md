@@ -75,6 +75,10 @@ Room — источник истины, UI читает из него:
 
 Пакеты фич: `di/`, `route/`, `screen/`, `state/`, `viewModel/`. ViewModel отдаёт `uiState` как `StateFlow`; большинство также принимают `*Intent` через `handleIntent` и эмитят `*SideEffect` через `SharedFlow`. `PokemonDetailsViewModel` вместо этого использует прямые методы, например `onNextClick`.
 
+## Стиль кода
+
+- Ресурсы другого модуля импортируй через `import`, а не пиши полное имя в коде: `import com.pokedex.compose_core.R`, дальше `R.raw.splash_short`, `R.string.app_name`.
+
 ## Дизайн-система
 
 **Источник истины:** документ «Pokédex — Design System Reference»
